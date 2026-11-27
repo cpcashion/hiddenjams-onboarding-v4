@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0F">
+<meta name="robots" content="noindex">
+<title>Hidden Jams · Paywall: pin “Start Premium” · 3 options</title>
+<style>
+:root{--ink:#0B0B0F;--plum:#1C1024;--plumDeep:#120A18;--lime:#C8E86B;--limeLight:#DDF29A;--t1:#FFFFFF;--t2:#A19DA8;--graphite:#1E1E24;
+ --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter",system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--t1);font-family:var(--sf);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1200px 600px at 50% -200px,rgba(142,77,224,.22),transparent 70%),linear-gradient(180deg,var(--plum),var(--ink) 520px);min-height:100vh}
+.wrap{max-width:1680px;margin:0 auto;padding:28px 28px 60px}
+header h1{font-size:28px;font-weight:800;letter-spacing:-.3px}
+header h1 em{font-style:normal;color:var(--lime)}
+header .sub{color:var(--t2);font-size:14px;margin-top:6px;line-height:1.45;max-width:980px}
+.dks{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.dks div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.4;color:var(--t2);max-width:520px}
+.dks b{color:var(--t1);display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:3px}
+.controls{position:sticky;top:0;z-index:20;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:12px 0;margin:14px 0 6px;background:linear-gradient(180deg,rgba(11,11,15,.92),rgba(11,11,15,.75));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.seg span{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--t2);padding:0 8px 0 10px;align-self:center}
+.seg button{font:600 13px var(--sf);color:var(--t1);background:transparent;border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+.seg button.on{background:var(--lime);color:var(--ink)}
+.play{font:700 13px var(--sf);border:1px solid rgba(200,232,107,.5);background:rgba(200,232,107,.12);color:var(--lime);border-radius:999px;padding:8px 14px;cursor:pointer}
+.hint{font-size:12px;color:var(--t2)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min-content,max-content));gap:22px;align-items:start}
+.board.two{grid-template-columns:repeat(2,max-content)}
+.opt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:16px 16px 14px;position:relative}
+.opt.rec{border:1.5px solid rgba(200,232,107,.75);box-shadow:0 0 0 4px rgba(200,232,107,.08),0 20px 60px rgba(200,232,107,.08)}
+.opt.base{opacity:.92}
+.ohead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.letter{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(255,255,255,.08)}
+.rec .letter{background:var(--lime);color:var(--ink)}
+.otitle{font-size:18px;font-weight:700}
+.badge{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--ink);background:var(--lime);border-radius:999px;padding:5px 10px}
+.badge.grey{background:rgba(255,255,255,.1);color:var(--t2)}
+.deletes{font-size:12.5px;color:var(--t2);margin:2px 0 12px;line-height:1.4}
+.deletes b{color:var(--t1)}
+.phones{display:flex;gap:16px;align-items:flex-end}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.plabel{font-size:11.5px;color:var(--t2);letter-spacing:.3px}
+.verdict{font-size:11.5px;font-weight:600}
+.verdict.ok{color:var(--lime)}.verdict.bad{color:#FF8A7A}
+.notes{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:12.5px;line-height:1.42;color:var(--t2)}
+.notes dt{color:var(--t1);font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding-top:2px}
+.notes dd{margin:0}
+.eff{display:inline-block;font-weight:800;color:var(--ink);background:var(--lime);border-radius:6px;padding:0 6px;margin-right:4px}
+.eff.m{background:#F3E59A}
+footer{margin-top:26px;color:var(--t2);font-size:12px;line-height:1.5;max-width:1100px}
+.hidden{display:none!important}
+
+/* ---------- device frames ---------- */
+.pscale{position:relative;flex:none}
+.phone{position:absolute;left:0;top:0;transform-origin:0 0;background:linear-gradient(160deg,#3a3a42,#1d1d22 40%,#2a2a31);box-shadow:0 0 0 2px #4a4a54 inset,0 0 0 6px #121216 inset,0 30px 80px rgba(0,0,0,.55)}
+.phone .screen{position:absolute;overflow:hidden;background:#000}
+.dev-di{border-radius:67px}
+.dev-di .screen{border-radius:55px}
+.dev-se{border-radius:54px}
+.dev-se.phone{box-shadow:0 0 0 2px #4a4a54 inset,0 30px 80px rgba(0,0,0,.55)}
+.dev-se .screen{border-radius:2px}
+.homebtn{position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid #55555f;background:#16161a;left:50%;transform:translateX(-50%)}
+.speaker{position:absolute;width:60px;height:6px;border-radius:4px;background:#0a0a0c;left:50%;transform:translateX(-50%)}
+.island{position:absolute;left:50%;transform:translateX(-50%);top:11px;width:124px;height:36px;border-radius:20px;background:#000;z-index:9}
+.notch{position:absolute;left:50%;transform:translateX(-50%);top:0;width:162px;height:33px;border-radius:0 0 20px 20px;background:#000;z-index:9}
+.status{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;color:#fff;font:600 17px var(--sf);z-index:8;padding:0 34px 0 52px}
+.dev-se .status{font-size:12px;padding:0 6px;height:20px}
+.status .ic{display:flex;gap:6px;align-items:center}
+.homeind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);z-index:9}
+.behind{position:absolute;left:12px;right:12px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,#1b1620,#121016);opacity:.85}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--ink);overflow:hidden}
+.dev-di .sheet{border-radius:38px 38px 0 0}
+.dev-se .sheet{border-radius:12px 12px 0 0}
+
+/* ---------- PaywallView (build 94 metrics, points = CSS px) ---------- */
+.sc{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.pc{display:flex;flex-direction:column;align-items:center}
+.pc .sp{min-height:8px;height:8px;flex:none}
+.fit .pc .sp{flex:1 1 8px}
+.hand{position:relative;width:110px;height:110px;flex:none;display:grid;place-items:center}
+.hand .glow{position:absolute;width:78px;height:78px;border-radius:50%;background:rgba(200,232,107,.10);filter:blur(24px);left:16px;top:16px}
+.hand img{width:72px;height:72px;object-fit:contain;position:relative}
+.hand .spk{position:absolute;color:#fff;opacity:.55;left:50%;top:50%;margin:-4px 0 0 -4px;transform:translate(var(--x),var(--y));line-height:0}
+.cmp .hand .spk{transform:translate(calc(var(--x)*.6),calc(var(--y)*.6))}
+.card{margin:16px 20px 0;padding:20px;align-self:stretch;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pill{font-size:11px;font-weight:600;letter-spacing:2px;line-height:13px;color:var(--lime);padding:7px 12px 7px 14px;border:1px solid rgba(200,232,107,.5);background:rgba(200,232,107,.12);border-radius:20px}
+.ttl{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ttl h2{font-size:30px;font-weight:700;line-height:36px;letter-spacing:.2px}
+.ttl p{font-size:16px;line-height:21px;color:var(--t2)}
+.price{font-size:28px;font-weight:700;line-height:33px;letter-spacing:.2px}
+.subl{font-size:13px;font-weight:600;line-height:16px;color:var(--lime);margin-top:-8px;text-align:center}
+.bens{display:flex;flex-direction:column;gap:18px;margin-top:2px;align-self:stretch}
+.ben{display:flex;gap:16px;align-items:center}
+.bic{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;flex:none;color:var(--lime)}
+.bic svg{width:24px;height:24px}
+.btx b{display:block;font-size:17px;font-weight:600;line-height:22px}
+.btx span{display:block;font-size:14px;line-height:17px;color:var(--t2);margin-top:4px}
+.cta{align-self:stretch;height:56px;border-radius:16px;border:0;background:linear-gradient(180deg,var(--limeLight),var(--lime));color:#000;font:700 18px var(--sf);display:flex;align-items:center;justify-content:center;gap:8px;flex:none}
+.cta svg{width:17px;height:17px}
+.card .cta{margin-top:14px}
+.disc{font-size:11px;line-height:13px;color:var(--t2);text-align:center}
+.links{display:flex;gap:12px;justify-content:center;white-space:nowrap;font-size:12px;font-weight:600;line-height:14px;color:var(--t2);align-self:stretch;overflow:hidden}
+.later{font-size:16px;line-height:21px;color:var(--t2);padding-bottom:20px;flex:none}
+/* Option B compact (short screens only) */
+.cmp .hand{width:64px;height:64px}.cmp .hand .glow{width:50px;height:50px;left:7px;top:7px}.cmp .hand img{width:44px;height:44px}
+.cmp .card{margin-top:8px;padding:16px;gap:10px}
+.cmp .pill{padding:5px 12px 5px 14px}
+.cmp .ttl{gap:6px}.cmp .ttl h2{font-size:26px;line-height:31px}.cmp .ttl p{font-size:15px;line-height:20px}
+.cmp .price{font-size:24px;line-height:29px}.cmp .subl{margin-top:-6px}
+.cmp .bens{gap:8px;margin-top:0}.cmp .bic{width:40px;height:40px}.cmp .bic svg{width:19px;height:19px}
+.cmp .btx b{font-size:16px;line-height:21px}.cmp .btx span{display:none}.cmp .ben{gap:14px}
+.cmp .card .cta{margin-top:6px;height:52px}
+.cmp .later{padding-bottom:12px}
+/* Option A pinned bar */
+.bar{position:absolute;left:0;right:0;bottom:0;padding:14px 20px 0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;
+ background:linear-gradient(180deg,rgba(11,11,15,0) 0,rgba(11,11,15,.82) 14px,rgba(11,11,15,.96) 34px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ -webkit-mask:linear-gradient(180deg,transparent 0,#000 12px);mask:linear-gradient(180deg,transparent 0,#000 12px)}
+.bar .term{font-size:12px;line-height:14px;color:var(--t2);text-align:center}
+.bar .links{margin-top:0}
+/* Option C floating capsule */
+.cap{position:absolute;left:20px;right:20px;height:54px;border-radius:27px;z-index:6;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);font:700 17px var(--sf);
+ background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 55%),var(--lime);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 -2px 6px rgba(11,11,15,.12),0 10px 30px rgba(0,0,0,.55),0 0 0 1px rgba(11,11,15,.4);
+ transition:transform .38s cubic-bezier(.3,1.5,.5,1),opacity .25s ease;transform:translateY(0) scale(1);opacity:1}
+.cap small{font-weight:600;opacity:.72;font-size:15px}
+.cap svg{width:16px;height:16px}
+.cap.off{transform:translateY(24px) scale(.92);opacity:0;pointer-events:none}
+.tag{position:absolute;z-index:7;right:8px;font:700 10px var(--sf);letter-spacing:1px;color:var(--ink);background:var(--lime);padding:3px 7px;border-radius:6px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Paywall · keep <em>Start Premium</em> on screen on small iPhones</h1>
+  <p class="sub">Prototype only — no app code, build, PR or TestFlight. Grounded in <b>build 94</b> (1.6.1, commit 8532870) <code>PaywallView.swift</code>: same copy, $1.99 / month, section order, SF Pro sizes, spacing and colours. The paywall is a <code>.sheet</code>; today it uses <code>ViewThatFits</code> and falls back to a <code>ScrollView</code> on short screens, which puts the CTA below the fold on an iPhone SE. Scroll inside any phone (or press ▶ Demo scroll).</p>
+  <div class="dks">
+    <div><b>The cliff</b>On an iPhone SE the sheet opens with “Start Premium”, the auto-renew text and Restore / Terms / Privacy all below the fold.</div>
+    <div><b>Delete / Keep / Simplify</b>Keep every word, price and legal line. Simplify where the button lives. Delete nothing in A and C; B deletes the benefit sub-lines wherever today’s layout doesn’t fit.</div>
+  </div>
+</header>
+<div class="controls">
+  <div class="seg" id="segOpt"><span>Option</span><button data-v="all" class="on">All</button><button data-v="today">Today</button><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button></div>
+  <div class="seg" id="segDev"><span>Device</span><button data-v="se,std" class="on">SE + 17</button><button data-v="se">SE</button><button data-v="mini">13 mini</button><button data-v="std">iPhone 17</button><button data-v="se,mini,std">All 3</button></div>
+  <button class="play" id="play">▶ Demo scroll</button>
+  <span class="hint">Phones are 1 CSS px = 1 pt, shown at <span id="pct">72</span>%.</span>
+</div>
+<main class="board" id="board"></main>
+<footer>
+  Native-vs-prototype gaps: the web font is SF Pro on Apple devices but falls back to Inter elsewhere (stills were rendered with Inter, which runs slightly wider); SF Symbols (infinity, sparkles, music.note, arrow.right, sparkle) are hand-drawn SVG look-alikes; Liquid Glass lensing and the iOS 26 scroll-edge effect are approximated with CSS blur and gradients; sheet top offsets and corner radii are approximations of the iOS 26 large-detent sheet. Spacing, font sizes and colours are taken directly from build 94 source.
+</footer>
+</div>
+
+<script>
+const ICON={
+ inf:'<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M14 12c-2.2-3-4-4.6-6.3-4.6A4.6 4.6 0 0 0 3.1 12a4.6 4.6 0 0 0 4.6 4.6c2.3 0 4.1-1.6 6.3-4.6s4-4.6 6.3-4.6a4.6 4.6 0 0 1 4.6 4.6 4.6 4.6 0 0 1-4.6 4.6c-2.3 0-4.1-1.6-6.3-4.6z"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3c.7 4.6 2.6 6.6 7.2 7.3-4.6.7-6.5 2.7-7.2 7.3-.7-4.6-2.6-6.6-7.2-7.3C7.4 9.6 9.3 7.6 10 3z"/><path d="M18.5 1.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3z"/><path d="M18 15.5c.25 1.5.9 2.2 2.4 2.4-1.5.25-2.15.9-2.4 2.4-.25-1.5-.9-2.15-2.4-2.4 1.5-.2 2.15-.9 2.4-2.4z"/></svg>',
+ note:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 3.2 17.4 1v3.4L11.2 6.2v11.3c0 2-1.7 3.5-3.8 3.5-1.7 0-2.9-1-2.9-2.4 0-1.8 1.8-3.1 3.8-3.1.5 0 .9.1 1.3.2V3.9c0-.3.1-.6.4-.7z"/></svg>',
+ arr:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5"/></svg>',
+ star:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.9 6.5 4.5 10.1 11 11-6.5.9-10.1 4.5-11 11-.9-6.5-4.5-10.1-11-11C7.5 11.1 11.1 7.5 12 1z"/></svg>`,
+ bat:'<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="rgba(255,255,255,.45)"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="rgba(255,255,255,.45)"/></svg>',
+ wifi:'<svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2.4c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8.5.7 10.4 10.4 0 0 0 1.1 3.7l1.2 1.2a8.8 8.8 0 0 1 6.2-2.5zm0 3.4c1.5 0 2.8.6 3.8 1.5l1.2-1.2a7 7 0 0 0-10 0l1.2 1.2c1-1 2.3-1.5 3.8-1.5zm0 3.3c.6 0 1.1.2 1.5.6L8.5 11.2 7 9.7c.4-.4.9-.6 1.5-.6z"/></svg>',
+ sig:'<svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
+};
+// Device geometry in points. sheetTop ≈ where an iOS 26 large-detent sheet starts; safeB = home-indicator inset.
+const DEV={
+ se:{name:'iPhone SE (3rd gen) · 375×667',w:375,h:667,sheetTop:30,safeB:0,kind:'se'},
+ mini:{name:'iPhone 13 mini · 375×812',w:375,h:812,sheetTop:58,safeB:34,kind:'notch'},
+ std:{name:'iPhone 17 · 393×852',w:393,h:852,sheetTop:68,safeB:34,kind:'di'}
+};
+const PRICE='$1.99';
+const OPTS={
+ today:{letter:'—',title:'Today · build 94',base:true,
+   deletes:'<b>Baseline.</b> <code>ViewThatFits</code> → <code>ScrollView</code> on short screens. Nothing pinned.',
+   notes:[['Problem','On SE the sheet opens with the CTA, the auto-renew text and Restore / Terms / Privacy below the fold. People have to scroll to find the button. On the 17 the CTA shows, but (in this render) the auto-renew text, links and Maybe later start below the fold.']]},
+ A:{letter:'A',title:'Pinned CTA bar',rec:true,
+   deletes:'<b>Deletes:</b> nothing. <b>Moves</b> Start Premium + Restore / Terms / Privacy into a bar pinned to the bottom; adds one short price/term line under the button. Content scrolls behind it.',
+   notes:[['Effort','<span class="eff">S</span>~0.5 day. One <code>ScrollView</code> + <code>.safeAreaBar(edge: .bottom)</code> (iOS 26; <code>safeAreaInset</code> also works) holding the existing button. Same button, same purchase code.'],
+          ['3.1.2','Strongest. Price, term, auto-renew, Restore, Terms and Privacy are visible next to the button on every phone and at every scroll position. The full disclosure stays in the card.'],
+          ['A11y','Bar grows with Dynamic Type; content gets the bar’s inset automatically, so nothing hides behind it. At accessibility sizes on SE, let the links row wrap. VoiceOver reads content, then the bar.']]},
+ B:{letter:'B',title:'Compact fit, no scroll',
+   deletes:'<b>Deletes wherever today’s layout doesn’t fit:</b> the second line under each benefit, about 46pt of rock-hand hero, tighter spacing. CTA stays inline. In this render that includes the iPhone 17, because build 94 already scrolls there.',
+   notes:[['Effort','<span class="eff m">S–M</span>~1 day. A third <code>ViewThatFits</code> branch: regular → compact → scroll. Needs tuning on SE, mini and with Dynamic Type.'],
+          ['3.1.2','Fine when it fits, since everything is on one screen. But once text gets bigger it falls back to scrolling and the CTA drops below the fold again.'],
+          ['A11y','Highest risk. It only fits at default text size; the benefit explanations disappear on SE; and one extra line of copy or a localisation breaks it.']]},
+ C:{letter:'C',title:'Sticky capsule after scroll-off',
+   deletes:'<b>Deletes:</b> nothing. <b>Adds</b> a second, floating lime glass capsule that appears whenever the inline Start Premium is off screen.',
+   notes:[['Effort','<span class="eff m">M</span>1–1.5 days. Track the inline button with <code>onScrollGeometryChange</code>, spring in/out, honour Reduce Motion, and share purchase state across two buttons.'],
+          ['3.1.2','Riskiest. The floating button sits away from the disclosure and the Restore / Terms / Privacy links, so it must carry the price itself. A reviewer may flag that the terms are not next to the button.'],
+          ['A11y','Two “Start Premium” buttons for VoiceOver (hide one at a time). It covers content at large text sizes and adds motion (needs a Reduce Motion fallback).']]}
+};
+
+function hand(){return `<div class="hand"><div class="glow"></div><img src="assets/rock-hand.png" alt="">
+ <span class="spk" style="--x:46px;--y:-32px">${ICON.star(8)}</span>
+ <span class="spk" style="--x:-44px;--y:-20px;opacity:.35">${ICON.star(7)}</span>
+ <span class="spk" style="--x:22px;--y:42px;opacity:.75">${ICON.star(8)}</span></div>`}
+const LINKS='<div class="links"><span>Restore Purchases</span><span>Terms of Use</span><span>Privacy Policy</span></div>';
+const DISC=`<div class="disc">${PRICE}/month (or local price), renews automatically until cancelled; cancel anytime in Settings &gt; Apple ID &gt; Subscriptions. Payment charged to Apple ID at confirmation.</div>`;
+function cta(){return `<button class="cta">Start Premium ${ICON.arr}</button>`}
+function content({inlineCTA=true,inlineLinks=true}={}){
+ return `<div class="pc"><div class="sp"></div>${hand()}
+ <div class="card"><div class="pill">PREMIUM</div>
+  <div class="ttl"><h2>Unlock Premium</h2><p>Go beyond the mainstream and discover music the world hasn't heard.</p></div>
+  <div class="price">${PRICE} / month</div>
+  <div class="subl">Hidden Jams Unlimited · monthly subscription</div>
+  <div class="bens">
+   <div class="ben"><div class="bic">${ICON.inf}</div><div class="btx"><b>Unlimited songs</b><span>Get unlimited access to fresh, obscure tracks from Spotify and Apple Music.</span></div></div>
+   <div class="ben"><div class="bic">${ICON.spk}</div><div class="btx"><b>Discover rare songs</b><span>Find hidden gems before anyone else.</span></div></div>
+   <div class="ben"><div class="bic">${ICON.note}</div><div class="btx"><b>Spotify + Apple Music</b><span>Explore curated tracks from the most undiscovered artists.</span></div></div>
+  </div>
+  ${inlineCTA?cta():''}
+  ${DISC}
+  ${inlineLinks?LINKS:''}
+ </div><div class="sp"></div><div class="later">Maybe later</div></div>`;
+}
+function frame(devKey,inner){
+ const d=DEV[devKey];
+ let bz,outerW,outerH,deco='';
+ if(d.kind==='se'){bz={l:18,t:96,r:18,b:96};deco=`<div class="speaker" style="top:44px"></div><div class="homebtn" style="bottom:${(96-58)/2}px"></div>`;}
+ else bz={l:12,t:12,r:12,b:12};
+ outerW=d.w+bz.l+bz.r;outerH=d.h+bz.t+bz.b;
+ const status = d.kind==='se'
+  ? `<div class="status"><span class="ic">${ICON.sig}${ICON.wifi}</span><span>9:41 AM</span><span class="ic">100%${ICON.bat}</span></div>`
+  : `<div class="status" style="height:${d.kind==='di'?54:44}px;${d.kind==='notch'?'padding:0 22px 0 40px;':''}"><span>9:41</span><span class="ic">${ICON.sig}${ICON.wifi}${ICON.bat}</span></div>`;
+ const notch = d.kind==='di'?'<div class="island"></div>':d.kind==='notch'?'<div class="notch"></div>':'';
+ return {outerW,outerH,html:`<div class="phone dev-${d.kind==='se'?'se':'di'}" style="width:${outerW}px;height:${outerH}px">${deco}
+  <div class="screen" style="left:${bz.l}px;top:${bz.t}px;width:${d.w}px;height:${d.h}px">${status}${notch}
+   <div class="behind" style="top:${d.sheetTop-9}px;bottom:0"></div>
+   <div class="sheet" data-dev="${devKey}" style="top:${d.sheetTop}px">${inner}</div>
+   ${d.safeB?'<div class="homeind"></div>':''}
+  </div></div>`};
+}
+function sheetInner(opt){
+ if(opt==='A') return `<div class="sc">${content({inlineCTA:false,inlineLinks:false})}</div>
+   <div class="bar">${cta()}<div class="term">${PRICE}/month, renews automatically. Cancel anytime.</div>${LINKS}</div>`;
+ if(opt==='C') return `<div class="sc">${content()}</div><div class="cap off">Start Premium <small>· ${PRICE}/month</small> ${ICON.arr}</div>`;
+ return `<div class="sc">${content()}</div>`;
+}
+// SwiftUI ViewThatFits(in: .vertical) emulation: use the first variant whose natural height fits.
+function layoutSheet(sheet,opt){
+ const d=DEV[sheet.dataset.dev], H=d.h-d.sheetTop, sc=sheet.querySelector('.sc'), pc=sc.querySelector('.pc');
+ const bar=sheet.querySelector('.bar'), cap=sheet.querySelector('.cap');
+ fitLinks(sheet);
+ let barH=0;
+ if(bar){bar.style.paddingBottom=(d.safeB?d.safeB:12)+'px';barH=bar.offsetHeight;}
+ const avail=H-(bar?barH:d.safeB);
+ const variants=opt==='B'?['','cmp']:[''];
+ let chosen=null;
+ for(const v of variants){sc.classList.remove('cmp','fit');if(v)sc.classList.add(v);pc.style.paddingTop='0';fitLinks(sheet);
+   if(pc.offsetHeight<=avail){chosen=v;break;}}
+ if(chosen!==null){sc.classList.add('fit');pc.style.minHeight=avail+'px';sc.style.overflowY='hidden';sheet.dataset.mode=chosen?'compact':'fits';}
+ else{ // ScrollView fallback (.padding(.top, 12))
+   pc.style.paddingTop='12px';pc.style.minHeight='';sc.style.overflowY='auto';sheet.dataset.mode=opt==='B'?'compact-scroll':'scroll';}
+ // scroll content inset for safe area / pinned bar
+ pc.style.paddingBottom=(bar?barH:d.safeB)+'px';
+ if(cap){cap.style.bottom=(d.safeB?d.safeB+6:14)+'px';const upd=()=>updCap(sheet);sc.addEventListener('scroll',upd,{passive:true});upd();}
+}
+function updCap(sheet){
+ const sc=sheet.querySelector('.sc'),btn=sc.querySelector('.cta'),cap=sheet.querySelector('.cap');
+ const s=sc.getBoundingClientRect(),b=btn.getBoundingClientRect(),k=s.height/sc.clientHeight||1;
+ const d=DEV[sheet.dataset.dev], bottomLimit=s.bottom-d.safeB*k;
+ const visible=b.top>=s.top-1 && b.bottom<=bottomLimit+1;
+ cap.classList.toggle('off',visible);
+}
+function fitLinks(root){root.querySelectorAll('.links').forEach(l=>{let f=12;l.style.fontSize=f+'px';while(l.scrollWidth>l.clientWidth+0.5&&f>9.6){f-=0.2;l.style.fontSize=f+'px';}});}
+function ctaVerdict(sheet){
+ const d=DEV[sheet.dataset.dev], sc=sheet.querySelector('.sc');
+ const r0=sheet.getBoundingClientRect(),k=r0.height/(d.h-d.sheetTop);
+ const visBottom=(d.h-d.sheetTop)-d.safeB;
+ let btn=sheet.querySelector('.bar .cta')||sc.querySelector('.cta');
+ const capOn=sheet.querySelector('.cap:not(.off)');
+ const b=btn.getBoundingClientRect(); const top=(b.top-r0.top)/k, bot=(b.bottom-r0.top)/k;
+ const ok=bot<=visBottom+1 || !!capOn;
+ const via=sheet.querySelector('.bar')?'pinned':capOn?'capsule':'inline';
+ return {ok,via,ctaTop:Math.round(top),ctaBottom:Math.round(bot),visibleBottom:visBottom,mode:sheet.dataset.mode};
+}
+let SCALE=0.72;
+function render(optSel,devSel){
+ const board=document.getElementById('board');board.innerHTML='';board.classList.toggle('two',optSel==='all');
+ const opts=optSel==='all'?['today','A','B','C']:[optSel];
+ const devs=devSel.split(',');
+ for(const o of opts){
+  const O=OPTS[o];const el=document.createElement('section');el.className='opt'+(O.rec?' rec':'')+(O.base?' base':'');el.dataset.opt=o;
+  let ph='';
+  for(const dk of devs){const f=frame(dk,sheetInner(o));
+    ph+=`<div class="pcol"><div class="pscale" style="width:${f.outerW*SCALE}px;height:${f.outerH*SCALE}px">${f.html}</div><div class="plabel">${DEV[dk].name}</div><div class="verdict" data-v="${dk}"></div></div>`;}
+  el.innerHTML=`<div class="ohead"><div class="letter">${O.letter}</div><div class="otitle">${O.title}</div>${O.rec?'<span class="badge">RECOMMENDED</span>':O.base?'<span class="badge grey">TODAY</span>':''}</div>
+   <div class="deletes">${O.deletes}</div><div class="phones">${ph}</div>
+   <dl class="notes">${O.notes.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+  board.appendChild(el);
+  el.querySelectorAll('.phone').forEach(p=>p.style.transform='scale('+SCALE+')');
+ }
+ document.querySelectorAll('.opt').forEach(el=>{
+  const w=[...el.querySelectorAll('.pscale')].reduce((a,p)=>a+p.offsetWidth,0)+16*(el.querySelectorAll('.pscale').length-1); el.style.width=Math.max(w+34,360)+'px';
+  el.querySelectorAll('.sheet').forEach(sh=>{layoutSheet(sh,el.dataset.opt);});
+ });
+ refreshVerdicts();
+ document.getElementById('pct').textContent=Math.round(SCALE*100);
+}
+function refreshVerdicts(){
+ document.querySelectorAll('.opt').forEach(el=>el.querySelectorAll('.sheet').forEach(sh=>{
+  const v=ctaVerdict(sh), lab=sh.closest('.pcol').querySelector('.verdict');
+  lab.className='verdict '+(v.ok?'ok':'bad');
+  lab.textContent=v.ok?`✓ Start Premium on screen (${v.via})`:`✗ Start Premium below the fold (y ${v.ctaTop}pt, screen ends ${v.visibleBottom}pt)`;
+ }));
+}
+window.__verdicts=()=>[...document.querySelectorAll('.sheet')].map(sh=>({opt:sh.closest('.opt').dataset.opt,dev:sh.dataset.dev,...ctaVerdict(sh)}));
+window.__scrollAll=(frac)=>{document.querySelectorAll('.sc').forEach(sc=>{sc.scrollTop=(sc.scrollHeight-sc.clientHeight)*frac;sc.dispatchEvent(new Event('scroll'));});refreshVerdicts();};
+let state={opt:'all',dev:'se,std'};
+function seg(id,key){const s=document.getElementById(id);s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));state[key]=b.dataset.v;render(state.opt,state.dev);});}
+seg('segOpt','opt');seg('segDev','dev');
+document.getElementById('play').addEventListener('click',()=>{
+ const scs=[...document.querySelectorAll('.sc')].filter(s=>s.scrollHeight>s.clientHeight+2);
+ const t0=performance.now(),D=4200;
+ function step(t){const p=Math.min(1,(t-t0)/D);const e=p<.5?(1-Math.cos(p*2*Math.PI))/2:(1-Math.cos(p*2*Math.PI))/2;
+  scs.forEach(sc=>{sc.scrollTop=(sc.scrollHeight-sc.clientHeight)*e;});refreshVerdicts();if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+});
+const q=new URLSearchParams(location.search);
+if(q.get('scale'))SCALE=parseFloat(q.get('scale'));
+if(q.get('opt'))state.opt=q.get('opt');
+if(q.get('dev'))state.dev=q.get('dev');
+document.querySelectorAll('#segOpt button').forEach(b=>b.classList.toggle('on',b.dataset.v===state.opt));
+document.querySelectorAll('#segDev button').forEach(b=>b.classList.toggle('on',b.dataset.v===state.dev));
+const img=new Image();img.src='assets/rock-hand.png';
+Promise.all([document.fonts.ready,new Promise(r=>{img.onload=r;img.onerror=r;})]).then(()=>{render(state.opt,state.dev);document.body.dataset.ready='1';});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>render(state.opt,state.dev),150)});
+</script>
+</body>
+</html>
