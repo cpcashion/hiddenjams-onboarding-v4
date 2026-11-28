@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Jams · Polish restyle proposal (prototype only)</title>
+<style>
+:root{
+  /* palette: unchanged build 94 tokens */
+  --ink:#0B0B0F; --plum:#1C1024; --plumDeep:#120A18; --lime:#C8E86B; --limeDeep:#A8CC45;
+  --lavender:#C9A0F0; --pink:#F6B8D1; --peach:#F9C9A8; --mint:#B8E6C9; --butter:#F3E59A;
+  --graphite:#1E1E24; --surface:#17151C; --magenta:#E056B5; --violet:#8E4DE0;
+  --t1:#FFFFFF; --t2:#A19DA8; --t3:#75707D; --onPastel:#0B0B0F;
+  /* proposed tokens */
+  --m:20px;          /* one screen margin */
+  --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s20:20px; --s24:24px; --s32:32px;
+  --r-thumb:8px; --r-art:16px; --r-card:24px;
+  --scale:.78;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E9E6EE;color:#141218;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1500px;margin:0 auto;padding:40px 32px 80px}
+h1{font-family:-apple-system,"SF Pro Display","Inter",sans-serif;font-size:34px;font-weight:700;letter-spacing:.2px}
+h2{font-family:-apple-system,"SF Pro Display","Inter",sans-serif;font-size:24px;font-weight:700;margin:56px 0 6px}
+.lede{font-size:15px;line-height:1.5;color:#4b4655;max-width:980px;margin-top:8px}
+.tag{display:inline-block;font:600 11px/1 "SF Mono",ui-monospace,monospace;letter-spacing:.6px;text-transform:uppercase;padding:6px 9px;border-radius:99px;background:#d9d4e2;color:#3b3445;margin-right:6px}
+.tag.rec{background:var(--lime);color:#0B0B0F}
+.row{display:flex;gap:28px;align-items:flex-start;margin-top:18px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font:600 12px/1.3 "SF Mono",ui-monospace,monospace;letter-spacing:.4px;text-transform:uppercase;color:#3b3445;text-align:center;max-width:330px}
+.cap small{display:block;font:400 11px/1.35 -apple-system,"SF Pro Text",sans-serif;text-transform:none;letter-spacing:0;color:#6a6474;margin-top:4px}
+.notes{flex:1;min-width:300px;max-width:440px;font-size:14px;line-height:1.5;color:#2d2834}
+.notes h3{font-size:15px;margin:0 0 6px}
+.notes ul{padding-left:18px} .notes li{margin:4px 0}
+.notes code{font:12px "SF Mono",ui-monospace,monospace;background:#ddd8e4;padding:1px 4px;border-radius:4px}
+.flag{color:#8a2b52}
+/* ---------- device ---------- */
+.devwrap{width:calc(417px*var(--scale));height:calc(876px*var(--scale))}
+.device{width:417px;height:876px;border-radius:67px;background:#1a1a1d;padding:12px;transform:scale(var(--scale));transform-origin:top left;box-shadow:0 0 0 1.5px #3a3a40 inset,0 30px 60px -20px rgba(20,10,30,.45)}
+.screen{position:relative;width:393px;height:852px;border-radius:55px;overflow:hidden;background:var(--ink);color:var(--t1);isolation:isolate}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:20px;background:#000;z-index:50}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;z-index:49;display:flex;justify-content:space-between;align-items:center;padding:4px 34px 0 52px;font:600 17px/1 -apple-system,"SF Pro Text",sans-serif;letter-spacing:-.4px;color:#fff;pointer-events:none}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:139px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);z-index:60}
+.capture{position:absolute;inset:0;width:393px;height:auto;display:block}
+/* ---------- canvas (unchanged AmbientBackground) ---------- */
+.ambient{position:absolute;inset:0;background:linear-gradient(180deg,var(--plum) 0%,var(--plumDeep) 33%,var(--ink) 66%,var(--ink) 100%);z-index:-2;overflow:hidden}
+.ambient::before,.ambient::after{content:"";position:absolute;border-radius:50%}
+.ambient::before{width:373px;height:373px;left:-118px;top:-177px;background:rgba(224,86,181,.42);filter:blur(90px)}
+.ambient::after{width:334px;height:334px;left:157px;top:-118px;background:rgba(142,77,224,.40);filter:blur(100px)}
+.wash{position:absolute;inset:0;z-index:-1;pointer-events:none}
+/* ---------- type ramp (SF Pro, iOS text styles at default size) ---------- */
+.disp{font-family:-apple-system,"SF Pro Display","Inter",sans-serif}
+.largeTitle{font:700 34px/41px -apple-system,"SF Pro Display",sans-serif;letter-spacing:.4px}
+.title1{font:700 28px/34px -apple-system,"SF Pro Display",sans-serif;letter-spacing:.38px}
+.title2{font:700 22px/28px -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.26px}
+.title3{font:400 20px/25px -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.45px}
+.headline{font:600 17px/22px -apple-system,"SF Pro Text",sans-serif;letter-spacing:-.43px}
+.body{font:400 17px/22px -apple-system,"SF Pro Text",sans-serif;letter-spacing:-.43px}
+.sub{font:400 15px/20px -apple-system,"SF Pro Text",sans-serif;letter-spacing:-.23px}
+.foot{font:400 13px/18px -apple-system,"SF Pro Text",sans-serif;letter-spacing:-.08px}
+.eyebrow{font:500 11px/13px "SF Mono",ui-monospace,monospace;letter-spacing:.6px;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"SF Mono",ui-monospace,monospace}
+.c2{color:var(--t2)} .c3{color:var(--t3)}
+/* ---------- glass approximations (CSS stand-in for iOS 26 glassEffect) ---------- */
+.glass{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 .5px rgba(255,255,255,.14)}
+.glass-dark{background:rgba(18,16,22,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.12)}
+.glass-lime{background:linear-gradient(180deg,#B8CB77 0%,#A6B969 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.08),inset 0 0 0 .5px rgba(255,255,255,.35)}
+.circle{border-radius:50%;display:flex;align-items:center;justify-content:center}
+.capsule{border-radius:999px}
+svg{display:block}
+/* ---------- shared after-chrome ---------- */
+.tabbar{position:absolute;left:50%;transform:translateX(-50%);bottom:20px;height:76px;padding:10px 28px;border-radius:999px;display:flex;gap:16px;align-items:center;z-index:30}
+.tabbtn{width:64px;height:56px;display:flex;align-items:center;justify-content:center}
+.tabbtn .disc{width:56px;height:56px}
+.mini{position:absolute;left:var(--m);right:var(--m);bottom:104px;height:56px;border-radius:999px;display:flex;align-items:center;gap:12px;padding:0 8px 0 10px;z-index:31;overflow:hidden}
+.mini img{width:40px;height:40px;border-radius:var(--r-thumb);object-fit:cover}
+.mini .meta{flex:1;min-width:0}
+.mini .prog{position:absolute;left:22px;right:22px;bottom:4px;height:2px;border-radius:2px;background:rgba(255,255,255,.18)}
+.mini .prog i{position:absolute;left:0;top:0;bottom:0;width:72%;border-radius:2px;background:var(--lime)}
+.card{background:rgba(23,21,28,.85);border-radius:var(--r-card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px}
+.sec{padding:0 var(--m)}
+.sechead{padding:0 calc(var(--m) + 16px);margin:24px 0 8px;color:var(--t2)}
+.grow{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px}
+.grow + .grow{box-shadow:inset 58px 0 0 0 transparent}
+.sep{height:.5px;background:rgba(255,255,255,.10);margin-left:58px}
+.tile{width:30px;height:30px;border-radius:var(--r-thumb);display:flex;align-items:center;justify-content:center;flex:none}
+.chev{margin-left:6px;flex:none}
+.stat{flex:1;border-radius:20px;padding:14px 14px 12px;color:var(--onPastel);position:relative;height:80px;display:flex;flex-direction:column;justify-content:flex-end}
+.stat.gt{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.25)}
+.stat .arrow{position:absolute;top:10px;right:10px;opacity:.5}
+.stat .title1{line-height:30px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:3px}
+.toggle{width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.32);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <span class="tag">Prototype only</span><span class="tag">No app code · no PR · no TestFlight</span><span class="tag">Build 94 · 8532870</span>
+  <h1 style="margin-top:14px">Hidden Jams: polish restyle, same colors, same flows</h1>
+  <p class="lede">Reference: qier222's <b>Rewind</b> (x.com/qier222/status/2125881445675930004). What carries over is <b>fixed native glass chrome, artwork as the hero on one margin, one accent per screen, three type sizes per screen, tabular numbers and calm lists</b>, not Rewind's poster templates. Every "Before" is a <b>real app capture</b>, labelled with its build. Every "After" uses only build 94 colors (ink, plum, lime, pastels), SF Pro text styles, Liquid Glass on controls and lime capsule CTAs.</p>
+
+  <!-- ================= DIRECTION: 3 OPTIONS ================= -->
+  <h2>1 · Direction: three options, shown on the Player (the core loop)</h2>
+  <p class="lede">The same track and the same flow in each. A changes tokens only. <b>B adds the artwork-led layout (RECOMMENDED).</b> C adds a per-track artwork color wash, which brings in non-palette color, so it needs Chris's call.</p>
+  <div class="row" id="row-options">
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="opt-A"></div></div></div><div class="cap">A · Tidy (tokens only)<small>Keeps the centred 320 pt card. Applies the type ramp, radii and spacing, merges the counter and source into one meta line, and drops the drop-shadow.</small></div></div>
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="opt-B"></div></div></div><div class="cap" style="color:#2f5a00">B · Artwork-led · RECOMMENDED<small>Art goes to the full 353 pt column on the 20 pt margin, with a left-aligned title block and the glass back circle. Palette is unchanged. All native.</small></div></div>
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="opt-C"></div></div></div><div class="cap">C · Artwork-tinted<small>B plus a top wash sampled from the cover (here burnt orange), like Rewind's per-album canvas. <span class="flag">Adds color outside the palette.</span></small></div></div>
+  </div>
+
+  <!-- ================= BEFORE / AFTER ================= -->
+  <h2>2 · Player (swipe deck): before | after (B)</h2>
+  <div class="row">
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="player-before"><img class="capture" src="assets/before-player.jpg" alt=""></div></div></div><div class="cap">Before · real capture<small>Build 80 CI capture (402 pt, scaled to 393). The layout code is unchanged through build 94, except the counter, which now reads "Track N of 50".</small></div></div>
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="player-after"></div></div></div><div class="cap" style="color:#2f5a00">After · B</div></div>
+    <div class="notes"><h3>What changes</h3><ul>
+      <li><b>Art:</b> the fixed 320×320 square (r28 plus a black 0.4/r12 shadow) becomes the full column width (353 pt on iPhone 17, 335 pt on SE), r16 continuous, with a 1 px inner hairline and <b>no shadow</b>.</li>
+      <li><b>Header:</b> the bare <code>chevron.down</code> becomes a 44 pt glass circle. "Track 1 of 50" and the Spotify chip merge into one <code>eyebrow</code> line: <span class="mono">TRACK 1 OF 50 · SPOTIFY</span>.</li>
+      <li><b>Title block:</b> left-aligned on the art's edge. Title is 28 bold (<code>.title.bold()</code>, was 24 semibold) and artist is 20 regular secondary (<code>.title3</code>, was 15). The rarity pill uses a mono figure.</li>
+      <li><b>Same taps:</b> the title still opens the full song, the artist still opens the artist, and the pill still opens the rarity sheet. Swipe is unchanged.</li>
+      <li><b>Mini player:</b> becomes a glass capsule on the 20 pt margin with 40 pt art, r8 (was a 24 pt rounded material rect, stroke and shadow).</li>
+    </ul></div>
+  </div>
+
+
+  <h3 style="margin:26px 0 0;font-size:16px">Player B on iPhone SE (375×667): checking that the hero, title and rarity pill stay above the mini player (standing rule 3)</h3>
+  <div class="row">
+    <div class="col"><div class="devwrap" style="width:calc(399px*var(--scale));height:calc(691px*var(--scale))"><div class="device" style="width:399px;height:691px;border-radius:40px"><div class="screen" id="player-after-se" style="width:375px;height:667px;border-radius:30px"></div></div></div><div class="cap" style="color:#2f5a00">After · B · SE<small>The art scales to the space left (276 pt here) instead of a fixed 320 pt. In SwiftUI that's a <code>ViewThatFits</code> / <code>GeometryReader</code> clamp, so the title block never sits under the mini player.</small></div></div>
+    <div class="notes"><h3>Why this matters</h3><ul><li>Today the art is a fixed 320×320, so on SE the title, artist and rarity pill are pushed toward the mini player and tab bar. Not verified with a capture, because no SE capture of the player exists.</li><li>B sizes the art as <code>min(column width, height left after the header, title block and bottom chrome)</code>, with the same margin and the same order.</li></ul></div>
+  </div>
+
+  <h2>3 · Home: before | after</h2>
+  <div class="row">
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="home-before"><img class="capture" src="assets/before-home.jpg" alt=""></div></div></div><div class="cap">Before · real capture<small>Build 80 CI capture. Home layout is unchanged through build 94. Build 91 adds a card for Spotify invited-tester accounts only.</small></div></div>
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="home-after"></div></div></div><div class="cap" style="color:#2f5a00">After</div></div>
+    <div class="notes"><h3>What changes</h3><ul>
+      <li><b>Greeting:</b> two weights (26 light plus 34 bold) become one <code>eyebrow</code> (<span class="mono">GOOD MORNING</span>) plus "Chris" at 34 bold.</li>
+      <li><b>Discovering card:</b> the genre no longer appears twice (truncated "Hou…" text plus a pill). It now shows one line, "Drum and Bass, House", a "+1" chip and the same lime arrow.</li>
+      <li><b>Deep Cuts:</b> the lime label becomes white. Lime is kept for the slider thumb and the CTA, so the screen has <b>one accent</b>. The value is in a mono figure.</li>
+      <li><b>Discover:</b> the same lime capsule at 56 pt, <b>without the lime outer glow</b>.</li>
+      <li><b>Stat tiles:</b> the same three pastels. Numbers are 28 bold tabular (were 26 heavy) and labels are 13 regular (were 11 medium). Radius 20, height 80, gap 12.</li>
+    </ul></div>
+  </div>
+
+  <h2>4 · Profile: before | after</h2>
+  <div class="row">
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="profile-before"><img class="capture" src="assets/before-profile.jpg" alt=""></div></div></div><div class="cap">Before · real capture<small>Build 94 CI capture (iPhone 18 Pro Max sim, scaled to 393 pt). Fresh-install state: no service connected, zero counts.</small></div></div>
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="profile-after"></div></div></div><div class="cap" style="color:#2f5a00">After · same state</div></div>
+    <div class="notes"><h3>What changes</h3><ul>
+      <li><b>Native inset-grouped metrics:</b> rows are at least 52 pt, with a 30 pt icon tile at r8, 17 pt titles, 17 pt tabular values and separators inset to the text (as in Settings).</li>
+      <li><b>Section headers:</b> 13 regular uppercase secondary, set on the row-text inset (were 13 semibold, tracked, on the card edge).</li>
+      <li><b>Hidden Jams Unlimited row</b> (App Review 2.1(b)) stays first and always visible, with the same lime edge and the same copy.</li>
+      <li><b>Connect buttons:</b> one 32 pt capsule size for both services. The brand colors stay.</li>
+      <li>No mini player on Profile, as in build 89.</li>
+    </ul></div>
+  </div>
+
+  <h2>5 · Stats › Genres: before | after</h2>
+  <div class="row">
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="genres-before"><img class="capture" src="assets/before-genres.jpg" alt=""></div></div></div><div class="cap">Before · real capture<small>Build 80 CI capture. In build 94 the mini player is hidden on the Profile tab (build 89), so it's not shown in the After.</small></div></div>
+    <div class="col"><div class="devwrap"><div class="device"><div class="screen" id="genres-after"></div></div></div><div class="cap" style="color:#2f5a00">After · same data</div></div>
+    <div class="notes"><h3>What changes</h3><ul>
+      <li><b>Back button:</b> the tinted magenta circle becomes the same 44 pt glass circle used everywhere else.</li>
+      <li><b>Tiles:</b> numbers are 28 bold tabular, labels 13 regular, height 80. They are the same tiles as Home.</li>
+      <li><b>Top genres:</b> name at 15 medium and value at 13 in tabular figures, so the "299 tracks · 24%" figures line up on the right. "Drum And Bass" (from <code>.capitalized</code>) is fixed to "Drum and Bass". Bars are 6 pt capsules, rows are spaced 12 pt and there's no inner card padding drift.</li>
+      <li><b>Numbers and bars reveal</b> on first appearance (<code>.contentTransition(.numericText())</code> plus bar width springs), and appear instantly with Reduce Motion on (standing rule 5).</li>
+    </ul></div>
+  </div>
+
+  <!-- ================= TOKENS ================= -->
+  <h2>6 · Proposed tokens (all native SwiftUI)</h2>
+  <div class="row" style="gap:40px">
+    <div class="notes" style="max-width:520px"><h3>Type ramp: SF Pro via iOS text styles, so it scales with Dynamic Type</h3>
+      <div style="background:#0B0B0F;color:#fff;border-radius:20px;padding:20px 22px;margin-top:8px" id="ramp">
+        <div class="largeTitle">Large Title 34 Bold</div>
+        <div class="title1">Title 28 Bold</div>
+        <div class="title2">Title 2 · 22 Bold</div>
+        <div class="title3 c2">Title 3 · 20 Regular</div>
+        <div class="headline" style="margin-top:6px">Headline · 17 Semibold</div>
+        <div class="body">Body · 17 Regular</div>
+        <div class="sub c2">Subheadline · 15 Regular</div>
+        <div class="foot c2">Footnote · 13 Regular</div>
+        <div class="eyebrow c2" style="margin-top:6px">Eyebrow · caption2 11 · SF Mono · 1248 · 0:30</div>
+      </div>
+      <p style="margin-top:8px">This replaces <b>26 distinct hard-coded sizes</b> (182 <code>.system(size:)</code> calls, none of which scale with Dynamic Type) with <b>9 styles</b>. Every number uses <code>.monospacedDigit()</code>.</p>
+    </div>
+    <div class="notes"><h3>Spacing, radii, depth, motion</h3><ul>
+      <li><b>Grid:</b> 4/8 pt with steps 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48. <b>One screen margin: 20 pt.</b> Today the player uses 24, the mini player 12 and Home 20.</li>
+      <li><b>Radii:</b> thumbnails 8, hero art 16, stat tiles 20, cards and groups 24, and every control is a capsule or circle. That replaces 15 literal radii (2, 3, 6, 8, 10, 12, 14, 16, 16.5, 18, 20, 24, 24.5, 28…).</li>
+      <li><b>Depth:</b> system glass on controls only. Content has <b>no drop shadows or glows</b>, just a 1 px hairline. The ambient plum bloom is unchanged.</li>
+      <li><b>Motion</b> (replaces about 30 ad hoc curves): <code>press</code> = <code>.spring(response:0.25, dampingFraction:0.7)</code> (existing CTA), <code>ui</code> = <code>.snappy</code>, <code>card</code> = <code>.spring(response:0.35, dampingFraction:0.8)</code> (existing swipe), <code>expand</code> = <code>.matchedTransitionSource</code> + <code>.navigationTransition(.zoom)</code> from mini player to Now Playing. Every <code>repeatForever</code> respects Reduce Motion.</li>
+      <li><b>Loading:</b> art placeholders become a plum block with a <code>music.note</code> glyph at 30% and text <code>.redacted(.placeholder)</code>. Today it's a flat grey or gold gradient.</li>
+    </ul></div>
+  </div>
+  <p class="lede" style="margin-top:36px;font-size:13px">Stills were rendered on a Linux box with Apple's SF Pro and SF Mono installed locally for mockup use (they aren't published with this page). On an iPhone the page uses the system font. Glass is a CSS approximation of iOS 26 Liquid Glass, and the icons are SVG look-alikes of SF Symbols. See CANT-MATCH in PLAN.md.</p>
+</div>
+
+<script>
+/* ---------------- icons (SF Symbol look-alikes) ---------------- */
+const I={
+ chevDown:(c='#fff',s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>`,
+ chevLeft:(c='#fff',s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`,
+ chevRight:(c='rgba(255,255,255,.3)',s=13)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`,
+ play:(c='#0B0B0F',s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>`,
+ pause:(c='#0B0B0F',s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.3" fill="${c}"/><rect x="14" y="4" width="4.5" height="16" rx="1.3" fill="${c}"/></svg>`,
+ fwd:(c='rgba(255,255,255,.75)',s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 28 24"><path fill="${c}" d="M2 5.2v13.6a.9.9 0 0 0 1.4.75L13 13.1V18.8a.9.9 0 0 0 1.4.75l10.4-6.8a.9.9 0 0 0 0-1.5L14.4 4.45A.9.9 0 0 0 13 5.2v5.7L3.4 4.45A.9.9 0 0 0 2 5.2z"/></svg>`,
+ house:(c,fill)=>fill?`<svg width="24" height="24" viewBox="0 0 24 24"><path fill="${c}" d="M12 2.8 2.6 10.4a1 1 0 0 0 1.27 1.55L5 11v8.5A1.5 1.5 0 0 0 6.5 21H10v-5.5h4V21h3.5a1.5 1.5 0 0 0 1.5-1.5V11l1.13.95a1 1 0 0 0 1.27-1.55z"/></svg>`:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5h3v5H18V9.5"/></svg>`,
+ playCircle:(c,fill)=>fill?`<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="${c}"/><path fill="#C8E86B" d="M10 8.2v7.6l6-3.8z"/></svg>`:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7"><circle cx="12" cy="12" r="9.2"/><path fill="${c}" stroke="none" d="M10 8.2v7.6l6-3.8z"/></svg>`,
+ person:(c,fill)=>fill?`<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.3" fill="${c}"/><path fill="${c}" d="M3.8 20.2c.6-4.1 4-6.7 8.2-6.7s7.6 2.6 8.2 6.7a1 1 0 0 1-1 1.1H4.8a1 1 0 0 1-1-1.1z"/></svg>`:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7"><circle cx="12" cy="7.7" r="3.9"/><path d="M4.6 20.4c.7-3.8 3.7-6.1 7.4-6.1s6.7 2.3 7.4 6.1z" stroke-linejoin="round"/></svg>`,
+ sparkles:(c='#0B0B0F',s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7zM18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9zM18 2.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>`,
+ arrowUR:(c='#0B0B0F',s=14)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`,
+ diamond:(c)=>`<svg width="14" height="14" viewBox="0 0 24 24"><path fill="${c}" d="M12 2l10 10-10 10L2 12z"/></svg>`,
+ flame:(c)=>`<svg width="14" height="14" viewBox="0 0 24 24"><path fill="${c}" d="M12 2c1 3.5 5.5 6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.5-5.3.2 1.6.9 2.8 2 3.4C10.6 8.4 11.2 5.2 12 2z"/></svg>`,
+ note:(c='#0B0B0F',s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M18 3.2v11.3a3 3 0 1 1-2-2.83V7.6L9.5 9v7.5a3 3 0 1 1-2-2.83V6.6a1 1 0 0 1 .8-.98l8.5-1.8A1 1 0 0 1 18 3.2z"/></svg>`,
+ sparkle:(c='#0B0B0F',s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z"/></svg>`,
+ grid:(c='#0B0B0F',s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>`,
+ heart:(c='#0B0B0F',s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M12 20.5s-8.5-5.1-8.5-11A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9c0 5.9-8.5 11-8.5 11z"/></svg>`,
+ stack:(c='#0B0B0F',s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.1" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg>`,
+ infinity:(c='#0B0B0F',s=17)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M12 12c-2-2.6-3.6-4-5.6-4a4 4 0 0 0 0 8c2 0 3.6-1.4 5.6-4s3.6-4 5.6-4a4 4 0 0 1 0 8c-2 0-3.6-1.4-5.6-4z"/></svg>`,
+ spotify:(s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M6.5 9.3c3.7-1.1 8-.8 11.2 1M7.2 12.4c3-.8 6.4-.5 9 .9M7.8 15.3c2.4-.6 4.9-.4 7 .7" stroke="#1DB954" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>`,
+ spotifyRow:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M6.5 9.3c3.7-1.1 8-.8 11.2 1M7.2 12.4c3-.8 6.4-.5 9 .9M7.8 15.3c2.4-.6 4.9-.4 7 .7" stroke="#0B0B0F" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
+ apple:(c='#fff',s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4.1zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>`,
+};
+const sb=()=>`<div class="island"></div><div class="sb"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.9a6.6 6.6 0 0 1 9.2 0l-1.4 1.4a4.6 4.6 0 0 0-6.4 0zM1.1 4.6a9.8 9.8 0 0 1 13.8 0l-1.4 1.4a7.8 7.8 0 0 0-11 0z" fill="#fff"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="rgba(255,255,255,.4)"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="rgba(255,255,255,.4)"/></span></div><div class="home-ind"></div>`;
+const tabbar=(sel)=>{
+  const b=(k,icon)=>{const on=sel===k;return `<div class="tabbtn">${on?`<div class="disc circle glass-lime">${icon('#0B0B0F',true)}</div>`:icon('#A19DA8',false)}</div>`};
+  return `<div class="tabbar glass-dark" style="box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.12),0 10px 20px rgba(0,0,0,.35)">${b('home',I.house)}${b('player',I.playCircle)}${b('profile',I.person)}</div>`;
+};
+const mini=(title,artist,img)=>`<div class="mini glass-dark"><img src="${img}" alt=""><div class="meta"><div class="headline" style="font-size:15px;line-height:20px;letter-spacing:-.23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</div><div class="foot c2">${artist}</div></div><div class="circle glass-lime" style="width:38px;height:38px">${I.pause('#0B0B0F',16)}</div><div class="circle glass" style="width:38px;height:38px">${I.fwd()}</div><div class="prog"><i></i></div></div>`;
+const ART='assets/art-frequency-600.jpg';
+
+/* ---------------- PLAYER ---------------- */
+function playerB(opts={}){
+  const tint = opts.tint ? `<div class="wash" style="background:linear-gradient(180deg,rgba(150,78,48,.92) 0%,rgba(96,48,32,.78) 38%,rgba(40,22,18,.55) 62%,rgba(11,11,15,0) 85%)"></div>`:'';
+  return `<div class="ambient"></div>${tint}${sb()}
+  <div style="position:absolute;top:62px;left:var(--m);right:var(--m);height:44px;display:flex;align-items:center;justify-content:space-between">
+    <div class="circle glass" style="width:44px;height:44px">${I.chevDown('#fff',17)}</div>
+    <div style="text-align:center"><div class="headline">Hidden Jams</div><div class="eyebrow c2 num" style="margin-top:3px">Track 1 of 50 · Spotify</div></div>
+    <div style="width:44px"></div>
+  </div>
+  <img src="${ART}" alt="" style="position:absolute;top:122px;left:20px;width:353px;height:353px;border-radius:var(--r-art);object-fit:cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)">
+  <div style="position:absolute;top:122px;left:20px;width:353px;height:353px;border-radius:var(--r-art);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)"></div>
+  <div style="position:absolute;top:495px;left:var(--m);right:var(--m)">
+    <div class="title1">Frequency</div>
+    <div class="title3 c2" style="margin-top:2px">Del Campo</div>
+    <div class="pill glass" style="margin-top:14px"><span class="eyebrow" style="font-weight:600;color:#fff">Rare</span><span class="eyebrow c2 num">6.2K</span></div>
+  </div>
+  ${mini('Frequency','Del Campo',ART)}${tabbar('player')}`;
+}
+function playerA(){
+  return `<div class="ambient"></div>${sb()}
+  <div style="position:absolute;top:62px;left:var(--m);right:var(--m);height:44px;display:flex;align-items:center;justify-content:space-between">
+    <div class="circle" style="width:44px;height:44px">${I.chevDown('#A19DA8',20)}</div>
+    <div style="text-align:center"><div class="headline">Hidden Jams</div><div class="eyebrow c2 num" style="margin-top:3px">Track 1 of 50 · Spotify</div></div>
+    <div style="width:44px"></div>
+  </div>
+  <img src="${ART}" alt="" style="position:absolute;top:150px;left:36.5px;width:320px;height:320px;border-radius:20px;object-fit:cover">
+  <div style="position:absolute;top:150px;left:36.5px;width:320px;height:320px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)"></div>
+  <div style="position:absolute;top:500px;left:var(--m);right:var(--m);text-align:center">
+    <div class="title1">Frequency</div>
+    <div class="body c2" style="margin-top:2px">Del Campo</div>
+    <div class="pill glass" style="margin-top:12px"><span class="eyebrow" style="font-weight:600;color:#fff">Rare</span><span class="eyebrow c2 num">6.2K</span></div>
+  </div>
+  ${mini('Frequency','Del Campo',ART)}${tabbar('player')}`;
+}
+
+/* ---------------- HOME ---------------- */
+function homeAfter(){
+  return `<div class="ambient"></div>${sb()}
+  <div class="sec" style="position:absolute;top:70px;left:0;right:0">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between">
+      <div><div class="eyebrow c2">Good morning</div><div class="largeTitle" style="margin-top:4px">Chris</div></div>
+      <div class="circle glass" style="width:40px;height:40px;margin-bottom:2px">${I.person('#A19DA8',false)}</div>
+    </div>
+    <div class="card" style="margin-top:24px;padding:14px 14px 14px 16px;display:flex;align-items:center;gap:12px">
+      <div style="flex:1;min-width:0"><div class="eyebrow c2">Discovering</div><div class="headline" style="margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Drum and Bass, House</div></div>
+      <div class="pill" style="background:rgba(255,255,255,.08);height:26px;padding:0 9px"><span class="foot num" style="font-weight:600">+1</span></div>
+      <div class="circle glass-lime" style="width:36px;height:36px">${I.arrowUR('#0B0B0F',14)}</div>
+    </div>
+    <div class="card" style="margin-top:12px;padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="headline">Deep Cuts</div><div class="eyebrow c2 num">Popularity ≤ 15</div></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:30px">${I.diamond('#C8E86B')}<span class="foot c2" style="font-size:11px;line-height:13px">Deep</span></div>
+        <div style="flex:1;position:relative;height:28px;display:flex;align-items:center"><div style="height:4px;border-radius:2px;background:rgba(255,255,255,.14);width:100%"></div><div style="position:absolute;left:0;width:14%;height:4px;border-radius:2px;background:var(--lime)"></div><div class="circle glass-lime" style="position:absolute;left:calc(14% - 12px);width:28px;height:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.3)"></div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:30px">${I.flame('#75707D')}<span class="foot c3" style="font-size:11px;line-height:13px">Hot</span></div>
+      </div>
+    </div>
+    <div class="capsule glass-lime" style="margin-top:24px;height:56px;display:flex;align-items:center;justify-content:center;gap:8px;color:#0B0B0F">${I.sparkles('#0B0B0F',18)}<span class="headline">Discover</span></div>
+    <div style="display:flex;gap:12px;margin-top:24px">
+      <div class="stat gt" style="background:linear-gradient(180deg,#B8939F,#A9879A)"><span class="arrow">${I.chevRight('#0B0B0F',12)}</span><div class="title1 num">1248</div><div class="foot" style="color:rgba(11,11,15,.68)">Tracks</div></div>
+      <div class="stat gt" style="background:linear-gradient(180deg,#93AE9B,#86A08F)"><span class="arrow">${I.chevRight('#0B0B0F',12)}</span><div class="title1 num">8</div><div class="foot" style="color:rgba(11,11,15,.68)">Gems found</div></div>
+      <div class="stat gt" style="background:linear-gradient(180deg,#B5AC7B,#A69E6E)"><span class="arrow">${I.chevRight('#0B0B0F',12)}</span><div class="title1 num">11</div><div class="foot" style="color:rgba(11,11,15,.68)">Genres</div></div>
+    </div>
+  </div>
+  ${mini('Frequency','Del Campo',ART)}${tabbar('home')}`;
+}
+
+/* ---------------- PROFILE ---------------- */
+function row(icon,bg,title,value,extra=''){return `<div class="grow"><div class="tile" style="background:${bg}">${icon}</div><div class="body" style="flex:1">${title}</div>${value!==null?`<div class="body c2 num">${value}</div>`:''}${extra}</div>`}
+function profileAfter(){
+  const chev=`<span class="chev">${I.chevRight()}</span>`;
+  const connect=(bg,fg,icon)=>`<div class="pill" style="background:${bg};height:32px;padding:0 12px;gap:6px">${icon}<span class="foot" style="font-weight:600;color:${fg}">Connect</span></div>`;
+  return `<div class="ambient"></div>${sb()}
+  <div style="position:absolute;top:66px;left:0;right:0">
+    <div class="sec" style="display:flex;align-items:center;gap:14px">
+      <div class="circle" style="width:56px;height:56px;background:#2A2A32"><span class="title2 c2" style="font-weight:600">M</span></div>
+      <div><div class="title2">Music Lover</div><div class="sub c2">No music service connected</div></div>
+    </div>
+    <div class="sec" style="margin-top:20px"><div class="card" style="box-shadow:inset 0 0 0 1px rgba(200,232,107,.45);background:rgba(200,232,107,.06)">
+      <div class="grow" style="min-height:64px"><div class="tile" style="background:var(--lime)">${I.infinity('#0B0B0F',17)}</div><div style="flex:1"><div class="headline">Hidden Jams Unlimited</div><div class="sub c2 num">$1.99/month · unlimited songs</div></div><span class="chev">${I.chevRight('#C8E86B',13)}</span></div>
+    </div></div>
+    <div class="sechead foot" style="text-transform:uppercase">Your stats</div>
+    <div class="sec"><div class="card">
+      ${row(I.note('#0B0B0F',15),'var(--pink)','Tracks','0',chev)}<div class="sep"></div>
+      ${row(I.sparkle('#0B0B0F',15),'var(--mint)','Gems','0',chev)}<div class="sep"></div>
+      ${row(I.grid('#0B0B0F',15),'var(--butter)','Genres','0',chev)}
+    </div></div>
+    <div class="sechead foot" style="text-transform:uppercase">Your music</div>
+    <div class="sec"><div class="card">${row(I.heart('#0B0B0F',15),'var(--lime)','Saved gems','0',chev)}</div></div>
+    <div class="sechead foot" style="text-transform:uppercase">Playlists</div>
+    <div class="sec"><div class="card">${row(I.stack('#0B0B0F',15),'var(--peach)','Separate playlists by genre',null,'<div class="toggle"></div>')}</div>
+      <div class="foot c2" style="padding:6px 16px 0">Every save goes into one "Hidden Jams" playlist in your music app. Existing playlists aren't changed.</div></div>
+    <div class="sechead foot" style="text-transform:uppercase">Music services</div>
+    <div class="sec"><div class="card">
+      <div class="grow" style="min-height:60px"><div class="tile" style="background:#1DB954">${I.spotifyRow(18)}</div><div style="flex:1"><div class="body">Spotify</div><div class="foot c2">Not connected</div></div>${connect('#1DB954','#0B0B0F',I.spotify(15))}</div><div class="sep"></div>
+      <div class="grow" style="min-height:60px"><div class="tile" style="background:linear-gradient(180deg,#FA5A70,#F93A55)">${I.note('#fff',15)}</div><div style="flex:1"><div class="body">Apple Music</div><div class="foot c2">Not connected</div></div>${connect('#fff','#0B0B0F',I.apple('#0B0B0F',14))}</div>
+    </div></div>
+  </div>
+  ${tabbar('profile')}`;
+}
+
+/* ---------------- GENRES ---------------- */
+function genresAfter(){
+  const g=[['House','299','24',100,'var(--lavender)'],['Drum and Bass','237','19',79,'var(--pink)'],['Techno','162','13',54,'var(--peach)'],['Jungle','112','9',37,'var(--mint)'],['Electronic','99','8',33,'var(--butter)'],['Indie','87','7',29,'var(--lime)'],['Deep House','74','6',25,'var(--lavender)'],['Breakbeat','62','5',21,'var(--pink)']];
+  const rows=g.map(([n,t,p,w,c])=>`<div style="padding:6px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="sub" style="font-weight:500">${n}</span><span class="foot c2 num">${t} tracks · ${p}%</span></div><div class="bar" style="margin-top:6px"><i style="width:${w}%;background:${c}"></i></div></div>`).join('');
+  const chip=(t,c)=>`<span class="pill" style="background:${c};height:30px;color:#0B0B0F"><span class="foot num" style="font-weight:600">${t}</span></span>`;
+  return `<div class="ambient"></div>${sb()}
+  <div style="position:absolute;top:62px;left:0;right:0">
+    <div class="sec"><div class="circle glass" style="width:44px;height:44px">${I.chevLeft('#fff',17)}</div>
+      <div class="largeTitle" style="margin-top:12px">Genres</div>
+      <div style="display:flex;gap:12px;margin-top:16px">
+        <div class="stat" style="background:var(--butter)"><div class="title1 num">11</div><div class="foot" style="color:rgba(11,11,15,.68)">In your taste</div></div>
+        <div class="stat" style="background:var(--peach)"><div class="title1 num">4</div><div class="foot" style="color:rgba(11,11,15,.68)">Discovered</div></div>
+        <div class="stat" style="background:var(--lavender)"><div class="title1">House</div><div class="foot" style="color:rgba(11,11,15,.68)">Top genre</div></div>
+      </div>
+    </div>
+    <div class="sechead foot" style="text-transform:uppercase">Top genres</div>
+    <div class="sec"><div class="card" style="padding:8px 16px 10px">${rows}</div></div>
+    <div class="sechead foot" style="text-transform:uppercase">Discovered by genre</div>
+    <div class="sec" style="display:flex;flex-wrap:wrap;gap:8px">${chip('Drum and Bass · 3','var(--lavender)')}${chip('House · 3','var(--pink)')}${chip('Electronic · 1','var(--peach)')}${chip('Techno · 1','var(--mint)')}</div>
+  </div>
+  ${tabbar('profile')}`;
+}
+
+
+function playerSE(){
+  const sbSE=`<div class="sb" style="height:20px;padding:0;justify-content:center;font-size:12px;top:0"><span>9:41</span></div>`;
+  const art=276, artTop=74, artLeft=(375-art)/2;
+  return `<div class="ambient"></div>${sbSE}
+  <div style="position:absolute;top:24px;left:var(--m);right:var(--m);height:44px;display:flex;align-items:center;justify-content:space-between">
+    <div class="circle glass" style="width:44px;height:44px">${I.chevDown('#fff',17)}</div>
+    <div style="text-align:center"><div class="headline">Hidden Jams</div><div class="eyebrow c2 num" style="margin-top:3px">Track 1 of 50 · Spotify</div></div>
+    <div style="width:44px"></div>
+  </div>
+  <img src="${ART}" alt="" style="position:absolute;top:${artTop}px;left:${artLeft}px;width:${art}px;height:${art}px;border-radius:var(--r-art);object-fit:cover">
+  <div style="position:absolute;top:${artTop}px;left:${artLeft}px;width:${art}px;height:${art}px;border-radius:var(--r-art);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)"></div>
+  <div style="position:absolute;top:${artTop+art+14}px;left:${artLeft}px;right:var(--m)">
+    <div class="title1">Frequency</div>
+    <div class="title3 c2" style="margin-top:0">Del Campo</div>
+    <div class="pill glass" style="margin-top:8px"><span class="eyebrow" style="font-weight:600;color:#fff">Rare</span><span class="eyebrow c2 num">6.2K</span></div>
+  </div>
+  ${mini('Frequency','Del Campo',ART)}${tabbar('player')}`;
+}
+
+const set=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html;};
+set('opt-A',playerA()); set('opt-B',playerB()); set('opt-C',playerB({tint:true}));
+set('player-after',playerB()); set('player-after-se',playerSE()); set('home-after',homeAfter()); set('profile-after',profileAfter()); set('genres-after',genresAfter());
+['player-before','home-before','profile-before','genres-before'].forEach(id=>{const el=document.getElementById(id); el.insertAdjacentHTML('beforeend',sb());});
+const q=new URLSearchParams(location.search); if(q.get('scale')) document.documentElement.style.setProperty('--scale',q.get('scale'));
+</script>
+</body>
+</html>
